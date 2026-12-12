@@ -5,11 +5,11 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/api/:path*"
+      "destination": "https://logcleaner-api.onrender.com/api/:path*"
     },
     {
       "source": "/health",
-      "destination": "https://YOUR-RENDER-BACKEND.onrender.com/health"
+      "destination": "https://logcleaner-api.onrender.com/health"
     },
     {
       "source": "/((?!api/|health).*)",
