@@ -1,0 +1,23 @@
+databases:
+  - name: logcleaner-db
+    databaseName: logcleaner
+    user: logcleaner
+    plan: free
+
+services:
+  - type: web
+    name: logcleaner-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: logcleaner-db
+          property: connectionString
+      - key: CORS_ALLOWED_ORIGINS
+        value: https://your-app.vercel.app,http://localhost:4200
+      - key: RATE_LIMIT_RPM
+        value: "300"

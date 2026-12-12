@@ -1,0 +1,23 @@
+# Environment files
+.env
+*.env.local
+
+# Go build outputs
+backend/api.exe
+backend/logcleaner*
+backend/bin/
+backend/dist/
+
+# Angular / Node artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/tasks.json
+*.log

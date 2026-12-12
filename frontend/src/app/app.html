@@ -1,0 +1,56 @@
+<div class="app-shell">
+  <aside class="sidebar" [class.open]="mobileMenuOpen()">
+    <div class="brand">
+      <div class="brand-icon">L</div>
+      <div>
+        <h1>LogCleaner</h1>
+        <span>OBSERVABILITY PLATFORM</span>
+      </div>
+    </div>
+
+    <nav class="nav-list" aria-label="Main navigation">
+      @for (item of navItems; track item.path) {
+        <a
+          class="nav-item"
+          [routerLink]="item.path"
+          routerLinkActive="active"
+          (click)="closeMobileMenu()">
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span>{{ item.label }}</span>
+        </a>
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="status-card">
+        <div class="status-row">
+          <span class="dot" [class.online]="backendOnline() === true" [class.offline]="backendOnline() === false"></span>
+          <span>API: {{ backendOnline() === true ? 'Online' : backendOnline() === false ? 'Offline' : 'Checking' }}</span>
+        </div>
+        <div class="status-meta">DB: {{ dbStatus() }}</div>
+        <div class="status-meta">TZ: Asia/Kolkata (IST)</div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content-area">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="menu-btn" (click)="toggleMobileMenu()" aria-label="Toggle navigation">☰</button>
+        <span class="env-pill">PostgreSQL · Go API :8081</span>
+        @if (liveEventsCount() > 0) {
+          <span class="sse-pill">{{ liveEventsCount() }} live events</span>
+        }
+      </div>
+
+      <div class="topbar-right">
+        <span class="checked-at">Checked {{ lastChecked() | date:'HH:mm:ss' }}</span>
+        <button class="btn btn-sm" (click)="checkHealth()">Check Health</button>
+      </div>
+    </header>
+
+    <main class="main-view">
+      <router-outlet />
+    </main>
+  </div>
+</div>

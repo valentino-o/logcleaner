@@ -1,0 +1,14 @@
+2026-12-11 23:45:00 INFO api-gateway Server listening on port 8081
+2026-12-11 23:47:12 DEBUG auth-service JWT signing key cache warmed up in 12ms
+2026-12-11 23:50:03 INFO auth-service User login successful userID=1042
+2026-12-11 23:52:41 WARNING inventory-service Low stock threshold reached sku=SKU-8891
+2026-12-11 23:55:19 ERROR payment-service Payment gateway timeout after 5000ms orderID=98211
+2026-12-11 23:56:04 ERROR payment-service Payment gateway timeout after 5000ms orderID=98211
+2026-12-12 00:02:18 INFO checkout-service Order confirmation queued orderID=98212
+2026-12-12 00:08:44 ERROR auth-service Invalid JWT signature from IP 203.0.113.42
+2026-12-12 00:11:12 ERROR auth-service Invalid JWT signature from IP 203.0.113.42
+2026-12-12 00:14:39 ERROR auth-service Invalid JWT signature from IP 203.0.113.42
+2026-12-12 00:19:55 WARNING checkout-service Retry attempt 2 for fulfillment webhook
+2026-12-12 00:24:10 DEBUG api-gateway Upstream health probe succeeded in 8ms
+2026-12-12 00:31:02 INFO payment-service Webhook signature verified orderID=98215
+2026-12-12 00:38:27 ERROR order-service Database connection pool exhausted waiting for replica
